@@ -85,6 +85,8 @@ a { color: var(--ink); }
 .ledger-tape-value { font-family:'Space Grotesk'; font-weight:700; font-size: 2.6rem; color: var(--ink); margin: 4px 0 10px; }
 .ledger-tape-value .cents { font-size: 1.2rem; color: var(--gold); }
 .ledger-sub { font-size: 0.85rem; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 10px; }
+.ledger-second { margin-top: 18px; }
+.ledger-second .ledger-tape-value { font-size: 2rem; }
 .mini-stats { display:flex; gap: 22px; margin-top: 16px; }
 .mini-stat { font-family:'IBM Plex Mono'; }
 .mini-stat .num { font-size: 1.3rem; font-weight:600; color: var(--teal); display:block; }
@@ -213,9 +215,14 @@ footer p { font-family:'IBM Plex Mono'; font-size:0.8rem; color: var(--muted); m
         <div class="contact-line">Cleveland, OH &nbsp;·&nbsp; 440-520-9656 &nbsp;·&nbsp; <a href="mailto:mike.woellert@gmail.com">mike.woellert@gmail.com</a> &nbsp;·&nbsp; <a href="https://linkedin.com/in/mikewoellert">linkedin.com/in/mikewoellert</a></div>
       </div>
       <div class="ledger-card">
-        <div class="ledger-tape-label">Attributed pipeline &amp; revenue — samples below</div>
+        <div class="ledger-tape-label">Pipeline generated — last three roles</div>
         <div class="ledger-tape-value mono" id="counter">$0</div>
-        <div class="ledger-sub">Summed live from the metrics on every campaign card in the Work Samples section.</div>
+        <div class="ledger-sub">$3.8M at Circuitry.ai, $4.2M at Pitchly, and $5.3M at OnShift, tracked in HubSpot and Salesforce.</div>
+        <div class="ledger-second">
+          <div class="ledger-tape-label">Closed revenue &amp; ARR</div>
+          <div class="ledger-tape-value mono">$1.4M+</div>
+          <div class="ledger-sub">$1.1M in closed revenue at Pitchly and $375K in ARR at Circuitry.ai.</div>
+        </div>
         <div class="mini-stats">
           <div class="mini-stat"><span class="num">5</span><span class="lab">Companies</span></div>
           <div class="mini-stat"><span class="num">19</span><span class="lab">Samples shown</span></div>
@@ -265,7 +272,7 @@ footer p { font-family:'IBM Plex Mono'; font-size:0.8rem; color: var(--muted); m
           </button>
           <div class="job-body">
             <p class="job-blurb">First marketing hire · AI SaaS platform for industrial manufacturers</p>
-            <ul><li>Generated $3.8M in pipeline ($2.7M sourced / $1.1M influenced) and $375K in ARR on a $250K budget, shifting spend by channel based on conversion data, including recommending a shift of underperforming Google Ads budget into event sponsorships and speaking sessions.</li><li>Moved LinkedIn targeting from broad ICP to industry verticals with persona-specific messaging, lifting landing page conversion from 1.8% to 3.7% and generating $500K+ in pipeline in three months.</li><li>Ran ABM against named and in-market accounts using ZoomInfo Buyer Intent and ICP scoring, coordinating timing and multi-channel follow-up with SDRs.</li><li>Built HubSpot nurture programs with behavioral scoring, stage-based sequences, and landing page/CTA testing, improving MQL-to-SQL conversion 18%.</li><li>Built ZoomInfo signal-based workflows and nurtures in HubSpot, triggering outbound sequences and nurture paths from intent, job title changes, company events, and funding, and prioritizing the signals that actually turned into meetings.</li><li>Built AI agents in n8n to optimize ad campaigns and QA content, cutting reporting and optimization time by 7 hours and content review by 2 hours. Used Claude for paid ads analysis and reporting.</li><li>Ran webinar and tradeshow programs from promotion through on-site engagement and post-event nurture, generating 15 qualified meetings and 4 SALs.</li></ul>
+            <ul><li>Generated $3.8M in pipeline ($2.7M sourced / $1.1M influenced) and $375K in ARR on a $250K budget, shifting spend by channel based on conversion data, including recommending a shift of underperforming Google Ads budget into event sponsorships and speaking sessions.</li><li>Moved LinkedIn targeting from broad ICP to industry verticals with persona-specific messaging, lifting landing page conversion from 1.8% to 3.7% and generating $527K in influenced pipeline in nine months.</li><li>Ran ABM against named and in-market accounts using ZoomInfo Buyer Intent and ICP scoring, coordinating timing and multi-channel follow-up with SDRs.</li><li>Built HubSpot nurture programs with behavioral scoring, stage-based sequences, and landing page/CTA testing, improving MQL-to-SQL conversion 18%.</li><li>Built ZoomInfo signal-based workflows and nurtures in HubSpot, triggering outbound sequences and nurture paths from intent, job title changes, company events, and funding, and prioritizing the signals that actually turned into meetings.</li><li>Built AI agents in n8n to optimize ad campaigns and QA content, cutting reporting and optimization time by 7 hours and content review by 2 hours. Used Claude for paid ads analysis and reporting.</li><li>Ran webinar and tradeshow programs from promotion through on-site engagement and post-event nurture, generating 15 qualified meetings and 4 SALs.</li></ul>
           </div>
         </div>
         <div class="job " data-job>
@@ -539,9 +546,9 @@ chips.forEach(chip => {
 });
 
 // ---- Count-up hero stat ----
-const TOTAL = 485000;
+const TOTAL = 13300000;
 const counterEl = document.getElementById('counter');
-function formatMoney(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+function formatMoney(n) { return '$' + (n / 1000000).toFixed(1) + 'M'; }
 let counted = false;
 function runCounter() {
   if (counted) return;
